@@ -971,15 +971,22 @@ h2 {
   }
 
   .hero-actions,
-  .tap-strip,
   .kinetic-row {
     flex-direction: column;
   }
 
   .magnetic-button,
-  .tap-strip span,
   .kinetic-row span {
     width: 100%;
+  }
+
+  .tap-strip {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tap-strip span {
+    width: auto;
   }
 
   .pad-grid {
