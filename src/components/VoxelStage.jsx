@@ -181,7 +181,7 @@ function Portal({ scrollProgress, signalLive }) {
     }
 
     if (ringRef.current) {
-      ringRef.current.rotation.z = time * (0.35 + scroll * 1.3);
+      ringRef.current.rotation.z = time * (0.12 + scroll * 0.16);
       ringRef.current.scale.setScalar(1 + Math.sin(time * 2.2) * 0.025 + scroll * 0.22);
     }
   });
@@ -224,8 +224,8 @@ function CrystalCluster({ scrollProgress }) {
   useFrame((state) => {
     const scroll = scrollProgress?.get?.() ?? 0;
     if (!group.current) return;
-    group.current.rotation.y = state.clock.elapsedTime * (0.38 + scroll * 0.8);
-    group.current.position.y = 0.1 + Math.sin(state.clock.elapsedTime * 1.5) * 0.08 + scroll * 0.35;
+    group.current.rotation.y = state.clock.elapsedTime * 0.045 + Math.sin(state.clock.elapsedTime * 0.3) * 0.035 + scroll * 0.12;
+    group.current.position.y = 0.1 + Math.sin(state.clock.elapsedTime * 0.9) * 0.06 + scroll * 0.22;
   });
 
   return (
@@ -273,8 +273,8 @@ function OrbitingShards({ scrollProgress }) {
   useFrame((state) => {
     const scroll = scrollProgress?.get?.() ?? 0;
     if (!group.current) return;
-    group.current.rotation.y = state.clock.elapsedTime * (0.2 + scroll * 1.2);
-    group.current.rotation.x = Math.sin(state.clock.elapsedTime * 0.5) * 0.08 + scroll * 0.45;
+    group.current.rotation.y = state.clock.elapsedTime * 0.055 + scroll * 0.16;
+    group.current.rotation.x = Math.sin(state.clock.elapsedTime * 0.28) * 0.035 + scroll * 0.055;
   });
 
   return (
@@ -312,7 +312,7 @@ function ScrollTrack({ scrollProgress }) {
     const scroll = scrollProgress?.get?.() ?? 0;
     if (!group.current) return;
     group.current.position.x = THREE.MathUtils.lerp(2.5, -2.7, scroll);
-    group.current.rotation.y = scroll * 1.2 + Math.sin(state.clock.elapsedTime * 0.55) * 0.12;
+    group.current.rotation.y = state.clock.elapsedTime * 0.035 + scroll * 0.18 + Math.sin(state.clock.elapsedTime * 0.24) * 0.025;
   });
 
   return (
@@ -351,13 +351,13 @@ function SceneGroup({ scrollProgress, signalLive }) {
     if (!group.current) return;
     group.current.position.x = THREE.MathUtils.lerp(1.45, -0.95, eased);
     group.current.position.y = THREE.MathUtils.lerp(-0.38, 0.16, eased) + Math.sin(state.clock.elapsedTime * 0.8) * 0.04;
-    group.current.rotation.y = -0.28 + eased * 1.85 + state.clock.elapsedTime * 0.045;
-    group.current.rotation.z = Math.sin(state.clock.elapsedTime * 0.42) * 0.035;
+    group.current.rotation.y = -0.28 + eased * 0.62 + state.clock.elapsedTime * 0.018 + Math.sin(state.clock.elapsedTime * 0.18) * 0.025;
+    group.current.rotation.z = Math.sin(state.clock.elapsedTime * 0.22) * 0.018;
     group.current.scale.setScalar(0.82 + eased * 0.13 + Math.sin(state.clock.elapsedTime * 1.1) * 0.012);
   });
 
   return (
-    <Float speed={1.1} rotationIntensity={0.12} floatIntensity={0.34}>
+    <Float speed={0.62} rotationIntensity={0.045} floatIntensity={0.18}>
       <group ref={group}>
         <Island />
         <Portal scrollProgress={scrollProgress} signalLive={signalLive} />

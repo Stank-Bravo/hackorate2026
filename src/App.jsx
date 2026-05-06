@@ -1,6 +1,14 @@
 import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
 import { useState } from 'react';
-import { CursorPlayground, MagneticButton, Reveal, ScrollHud, TiltPad } from './components/MicroInteractions.jsx';
+import {
+  CursorPlayground,
+  MagneticButton,
+  MineTapGame,
+  Reveal,
+  ScrollHud,
+  TiltPad,
+  VoxelGardenGame,
+} from './components/MicroInteractions.jsx';
 import { VoxelStage } from './components/VoxelStage.jsx';
 
 const playPads = [
@@ -58,6 +66,7 @@ function App() {
         </a>
         <div className="nav-links">
           <a href="#feel">Feel</a>
+          <a href="#games">Games</a>
           <a href="#motion">Motion</a>
           <a href="#portal">Portal</a>
         </div>
@@ -106,6 +115,17 @@ function App() {
           {playPads.map(([label, action], index) => (
             <TiltPad key={label} delay={index * 0.06} label={label} action={action} />
           ))}
+        </div>
+      </section>
+
+      <section id="games" className="play-section games-section">
+        <Reveal className="section-heading">
+          <span>Playable beat</span>
+          <h2>Quick block toys between scrolls.</h2>
+        </Reveal>
+        <div className="games-grid">
+          <MineTapGame />
+          <VoxelGardenGame />
         </div>
       </section>
 
