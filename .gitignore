@@ -1,0 +1,6 @@
+*.png
+node_modules/
+dist/
+build/
+*.log
+package-lock.json
